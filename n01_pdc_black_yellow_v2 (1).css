@@ -1,0 +1,237 @@
+/*
+ * n01darts.com – PDC Premium / Black & Yellow
+ * V2 – dopracowanie wyglądu na podstawie zrzutu drabinki SKO 16 zawodników.
+ *
+ * Ważne:
+ * - CSS zmienia wyłącznie prezentację, nie wyniki, awanse ani logikę meczów.
+ * - Publiczny podgląd n01 wymaga JavaScriptu; zrzut ekranu nie ujawnia nazw
+ *   klas HTML drabinki. Dlatego część selektorów jest celowo ogólna.
+ * - Jeśli konkretny element nie zmieni wyglądu, potrzebny będzie jego selektor
+ *   z inspektora przeglądarki (F12 -> Zbadaj).
+ */
+
+:root {
+  color-scheme: dark;
+  --pdc-bg: #101010;
+  --pdc-surface: #1b1b1b;
+  --pdc-card: #222222;
+  --pdc-card-hover: #2b2b2b;
+  --pdc-yellow: #f5c400;
+  --pdc-yellow-bright: #ffd633;
+  --pdc-yellow-dim: rgba(245, 196, 0, .16);
+  --pdc-yellow-line: rgba(245, 196, 0, .58);
+  --pdc-white: #f5f5f5;
+  --pdc-muted: #b8b8b8;
+  --pdc-line: #4a4a4a;
+  --pdc-green: #78c98c;
+}
+
+/* Globalny wygląd */
+html, body {
+  background: var(--pdc-bg) !important;
+  color: var(--pdc-white) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+body {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(245,196,0,.045), transparent 55%) !important;
+}
+
+a { color: var(--pdc-yellow) !important; }
+a:hover { color: var(--pdc-yellow-bright) !important; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--pdc-white) !important;
+  font-weight: 800 !important;
+}
+
+hr { border-color: var(--pdc-line) !important; }
+
+/* Zakładki turnieju */
+[role="tablist"], .tabs, nav {
+  border-color: var(--pdc-line) !important;
+}
+
+[role="tab"], .tabs a, nav a {
+  color: var(--pdc-muted) !important;
+  transition: color .15s ease, border-color .15s ease;
+}
+
+[role="tab"][aria-selected="true"],
+[role="tab"].active,
+.tabs .active,
+.tabs a.active,
+nav a.active {
+  color: var(--pdc-yellow) !important;
+  border-color: var(--pdc-yellow) !important;
+}
+
+/* Nagłówki etapów: Faza pucharowa, Top 16, Top 8, Półfinał, Finał */
+[class*="round"], [class*="stage"], [class*="phase"] {
+  color: var(--pdc-white);
+}
+
+[class*="round"] h1,
+[class*="round"] h2,
+[class*="round"] h3,
+[class*="stage"] h1,
+[class*="stage"] h2,
+[class*="stage"] h3,
+[class*="phase"] h1,
+[class*="phase"] h2,
+[class*="phase"] h3 {
+  color: var(--pdc-yellow) !important;
+  font-weight: 800 !important;
+}
+
+/* Karty meczów / sloty drabinki.
+   Użycie selektorów częściowych pozwala objąć różne nazwy klas n01. */
+[class*="bracket"] [class*="match"],
+[class*="bracket"] [class*="game"],
+[class*="match-card"],
+[class*="matchbox"],
+[class*="match-box"],
+[class*="game-card"],
+[class*="gamebox"],
+[class*="game-box"] {
+  background: var(--pdc-card) !important;
+  color: var(--pdc-white) !important;
+  border: 1px solid #3c3c3c !important;
+  border-radius: 9px !important;
+  box-shadow: 0 5px 16px rgba(0,0,0,.28) !important;
+  overflow: hidden;
+  transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+[class*="bracket"] [class*="match"]:hover,
+[class*="bracket"] [class*="game"]:hover,
+[class*="match-card"]:hover,
+[class*="matchbox"]:hover,
+[class*="match-box"]:hover {
+  background: var(--pdc-card-hover) !important;
+  border-color: var(--pdc-yellow-line) !important;
+  box-shadow: 0 5px 18px rgba(245,196,0,.10) !important;
+}
+
+/* Wiersze zawodników i separatory w karcie */
+[class*="match"] [class*="player"],
+[class*="match"] [class*="team"],
+[class*="match"] [class*="participant"],
+[class*="game"] [class*="player"],
+[class*="game"] [class*="team"],
+[class*="game"] [class*="participant"] {
+  color: var(--pdc-white) !important;
+  border-color: var(--pdc-line) !important;
+}
+
+/* Wyniki / pola punktowe */
+[class*="match"] [class*="score"],
+[class*="game"] [class*="score"],
+[class*="match"] [class*="result"],
+[class*="game"] [class*="result"] {
+  color: var(--pdc-yellow-bright) !important;
+  font-weight: 800 !important;
+  border-color: var(--pdc-line) !important;
+}
+
+/* Zwycięzca – wyróżnienie żółtym, bez zmiany tekstu ani danych */
+[class*="winner"],
+[class*="won"],
+.winner,
+.win {
+  color: var(--pdc-yellow-bright) !important;
+  font-weight: 800 !important;
+}
+
+/* Linie łączące rundy – subtelny metaliczny szary */
+[class*="connector"],
+[class*="connection"],
+[class*="bracket-line"],
+[class*="tree-line"] {
+  border-color: #777777 !important;
+  background-color: #777777 !important;
+}
+
+/* Tabele grupowe / Round Robin */
+table {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: var(--pdc-surface) !important;
+  color: var(--pdc-white) !important;
+  border: 1px solid var(--pdc-line) !important;
+  border-radius: 6px !important;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0,0,0,.22);
+}
+
+thead th, th {
+  background: #292929 !important;
+  color: var(--pdc-yellow) !important;
+  font-weight: 800 !important;
+  border: 1px solid #4b4b4b !important;
+  text-align: center;
+}
+
+tbody td, td {
+  background: var(--pdc-surface) !important;
+  color: var(--pdc-white) !important;
+  border: 1px solid #414141 !important;
+}
+
+tbody tr:nth-child(even) td { background: #202020 !important; }
+tbody tr:hover td { background: #2b2b2b !important; }
+
+/* Niebieskie pola terminarza – zamiana na stonowany żółty akcent */
+td[style*="blue"],
+td[style*="#00f"],
+td[style*="#0000ff"],
+td[style*="rgb(0, 0, 255)"] {
+  background: var(--pdc-yellow-dim) !important;
+  color: var(--pdc-yellow-bright) !important;
+  border-color: var(--pdc-yellow-line) !important;
+}
+
+/* Przyciski i formularze */
+button, input[type="button"], input[type="submit"] {
+  background: #292929 !important;
+  color: var(--pdc-yellow) !important;
+  border: 1px solid var(--pdc-yellow) !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+}
+
+button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  background: var(--pdc-yellow) !important;
+  color: #111111 !important;
+}
+
+input, select, textarea {
+  background: #202020 !important;
+  color: var(--pdc-white) !important;
+  border: 1px solid #555555 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--pdc-yellow) !important;
+  border-color: var(--pdc-yellow) !important;
+}
+
+/* Przewijanie */
+* { scrollbar-color: #777777 #171717; scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: #171717; }
+*::-webkit-scrollbar-thumb {
+  background: #686868;
+  border: 2px solid #171717;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--pdc-yellow); }
+
+/* Responsywność */
+@media (max-width: 700px) {
+  table { font-size: 12px !important; }
+  th, td { padding: 5px 6px !important; }
+  [class*="match-card"], [class*="matchbox"], [class*="match-box"] {
+    border-radius: 6px !important;
+  }
+}
