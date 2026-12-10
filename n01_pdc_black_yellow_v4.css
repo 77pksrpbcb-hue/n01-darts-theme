@@ -1,0 +1,209 @@
+/*
+ * n01darts.com – PDC Premium / Black & Yellow
+ * V4 – stonowane podświetlenie meczów w kolorze bursztynowo-żółtym.
+ *
+ * Zmiany względem V2:
+ * - nie zmieniamy modelu wyświetlania tabeli ani jej układu kolumn/wierszy;
+ * - usuwamy wymuszanie separate border model i overflow na samej tabeli;
+ * - resetujemy pozycjonowanie nagłówków, które mogło powodować ich nakładanie;
+ * - wszystkie komórki tabel są ciemne, pola terminarza dostają subtelny żółty akcent.
+ *
+ * CSS nie ingeruje w dane, kolejność spotkań ani wyniki.
+ */
+
+:root {
+  color-scheme: dark;
+  --pdc-bg: #101010;
+  --pdc-surface: #1b1b1b;
+  --pdc-surface-alt: #222222;
+  --pdc-header: #292929;
+  --pdc-yellow: #f5c400;
+  --pdc-yellow-bright: #ffd633;
+  --pdc-yellow-soft: rgba(190, 132, 38, .20);
+  --pdc-yellow-border: rgba(190, 145, 66, .52);
+  --pdc-text: #f4f4f4;
+  --pdc-muted: #b8b8b8;
+  --pdc-line: #454545;
+}
+
+html, body {
+  background: var(--pdc-bg) !important;
+  color: var(--pdc-text) !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+
+body {
+  background-image: radial-gradient(ellipse at 50% 0%, rgba(245,196,0,.04), transparent 55%) !important;
+}
+
+a { color: var(--pdc-yellow) !important; }
+a:hover { color: var(--pdc-yellow-bright) !important; }
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--pdc-text) !important;
+  font-weight: 800 !important;
+}
+
+hr { border-color: var(--pdc-line) !important; }
+
+/* Zakładki */
+[role="tablist"], .tabs, nav { border-color: var(--pdc-line) !important; }
+[role="tab"], .tabs a, nav a { color: var(--pdc-muted) !important; }
+[role="tab"][aria-selected="true"],
+[role="tab"].active,
+.tabs .active,
+.tabs a.active,
+nav a.active {
+  color: var(--pdc-yellow) !important;
+  border-color: var(--pdc-yellow) !important;
+}
+
+/* Nagłówki rund i faz */
+[class*="round"] h1, [class*="round"] h2, [class*="round"] h3,
+[class*="stage"] h1, [class*="stage"] h2, [class*="stage"] h3,
+[class*="phase"] h1, [class*="phase"] h2, [class*="phase"] h3 {
+  color: var(--pdc-yellow) !important;
+  font-weight: 800 !important;
+}
+
+/* Drabinka SKO */
+[class*="bracket"] [class*="match"],
+[class*="bracket"] [class*="game"],
+[class*="match-card"],
+[class*="matchbox"],
+[class*="match-box"],
+[class*="game-card"],
+[class*="gamebox"],
+[class*="game-box"] {
+  background: var(--pdc-surface-alt) !important;
+  color: var(--pdc-text) !important;
+  border: 1px solid #3d3d3d !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25) !important;
+}
+
+[class*="match"] [class*="player"],
+[class*="match"] [class*="team"],
+[class*="match"] [class*="score"],
+[class*="match"] [class*="result"],
+[class*="game"] [class*="player"],
+[class*="game"] [class*="team"],
+[class*="game"] [class*="score"],
+[class*="game"] [class*="result"] {
+  color: var(--pdc-text) !important;
+  border-color: var(--pdc-line) !important;
+}
+
+[class*="winner"], [class*="won"], .winner, .win {
+  color: var(--pdc-yellow-bright) !important;
+  font-weight: 800 !important;
+}
+
+/* Tabele grupowe.
+   Celowo nie wymuszamy display, position, overflow ani border-collapse:
+   n01 może używać własnego układu / przewijanego nagłówka. */
+table {
+  background: var(--pdc-surface) !important;
+  color: var(--pdc-text) !important;
+  border: 1px solid var(--pdc-line) !important;
+  border-radius: 5px !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.18) !important;
+}
+
+/* Wyłączamy ewentualne sticky/absolute pozycjonowanie nagłówka,
+   które może powodować jego przesunięcie lub nakładanie na pierwszy wiersz. */
+table thead,
+table thead tr,
+table thead th,
+table th {
+  position: static !important;
+  top: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  z-index: auto !important;
+}
+
+table thead th,
+table th {
+  background: var(--pdc-header) !important;
+  color: var(--pdc-yellow) !important;
+  font-weight: 800 !important;
+  border-color: var(--pdc-line) !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+
+table tbody td,
+table td {
+  background-color: var(--pdc-surface) !important;
+  color: var(--pdc-text) !important;
+  border-color: var(--pdc-line) !important;
+  vertical-align: middle !important;
+}
+
+table tbody tr:nth-child(even) td {
+  background-color: #202020 !important;
+}
+
+table tbody tr:hover td {
+  background-color: #292929 !important;
+}
+
+/* Pola spotkań / terminarza z własnym stylem inline.
+   Zmieniamy jaskrawy błękit na stonowany bursztynowo-żółty akcent. */
+table td[style] {
+  background-color: var(--pdc-yellow-soft) !important;
+  color: #e8c77f !important;
+  border-color: var(--pdc-yellow-border) !important;
+}
+
+/* Puste pola przekątnej tabeli – stonowany grafit */
+table td[style*="background-color: rgb(0"],
+table td[style*="background-color:#000"],
+table td[style*="background: rgb(0"],
+table td[style*="background:#000"] {
+  background-color: #303030 !important;
+  color: #777777 !important;
+  border-color: var(--pdc-line) !important;
+}
+
+/* Przyciski i pola formularzy */
+button, input[type="button"], input[type="submit"] {
+  background: #292929 !important;
+  color: var(--pdc-yellow) !important;
+  border: 1px solid var(--pdc-yellow) !important;
+  border-radius: 4px !important;
+  font-weight: 700 !important;
+}
+
+button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  background: var(--pdc-yellow) !important;
+  color: #111111 !important;
+}
+
+input, select, textarea {
+  background: #202020 !important;
+  color: var(--pdc-text) !important;
+  border: 1px solid #555555 !important;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: 1px solid var(--pdc-yellow) !important;
+  border-color: var(--pdc-yellow) !important;
+}
+
+/* Scrollbary */
+* { scrollbar-color: #777777 #171717; scrollbar-width: thin; }
+*::-webkit-scrollbar { width: 9px; height: 9px; }
+*::-webkit-scrollbar-track { background: #171717; }
+*::-webkit-scrollbar-thumb {
+  background: #686868;
+  border: 2px solid #171717;
+  border-radius: 8px;
+}
+*::-webkit-scrollbar-thumb:hover { background: var(--pdc-yellow); }
+
+@media (max-width: 700px) {
+  table { font-size: 12px !important; }
+  table th, table td { padding: 5px 6px !important; }
+}
